@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Portfolio Generator</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<div class="container">
+    <img src="profile.jpg" alt="Profile Photo">
+
+    <h1>Karthik</h1>
+    <p class="title">Aspiring Software Developer | Python | Web Development</p>
+
+    <section class="about">
+    <h2>About Me</h2>
+    <p>
+        I am a passionate software developer with hands-on experience in Python,
+        web development, and building real-world projects. I enjoy solving problems,
+        learning new technologies, and creating user-friendly applications.
+    </p>
+    </section>
+
+
+    <h2>Skills</h2>
+    <ul id="skills"></ul>
+
+    <h2>Projects</h2>
+    <ul id="projects"></ul>
+
+    <button id="downloadBtn">Download Resume</button>
+</div>
+
+<hr>
+
+<h2>Upload Your Resume</h2>
+
+<input type="file" id="resume" accept=".pdf">
+<br><br>
+<button id="uploadBtn">Upload Resume</button>
+
+<!-- ✅ ONLY ONE SCRIPT TAG -->
+<script src="/static/script.js"></script>
+
+</body>
+</html>
+
+
+{% if skills %}
+<h3>Extracted Skills</h3>
+<ul>
+  {% for skill in skills %}
+    <li>{{ skill }}</li>
+  {% endfor %}
+</ul>
+{% endif %}
+
+<h2>Projects</h2>
+
+<div class="project-card">
+  <h3>AI Resume Analyzer</h3>
+  <p>Built a web app that analyzes resumes and extracts skills using Python.</p>
+  <a href="https://github.com/yourusername/resume-analyzer" target="_blank">View Project</a>
+</div>
+
+<div class="project-card">
+  <h3>Portfolio Website</h3>
+  <p>Personal portfolio built using Flask, HTML, CSS, and Python.</p>
+  <a href="https://github.com/yourusername/portfolio" target="_blank">View Project</a>
+</div>
+
+<img src="{{ url_for('static', filename='profile.jpg') }}" 
+     alt="Profile Photo"
+     class="profile-img">
+
+
